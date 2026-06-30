@@ -49,12 +49,15 @@ print(forecast[['ds', 'yhat', 'yhat_lower', 'yhat_upper']].tail(12))
 
 # === STEP 3.3 - HOUR x DAY OF WEEK HEATMAP ===
 import numpy as np
+# create hour and day of week columns
 df['dow'] = df['DATE OCC'].dt.day_name()
 
+# create a pivot table for heatmap
 pivot = df.pivot_table(index='dow', columns='hour', values='DR_NO', aggfunc='count').fillna(0)
 days_order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 pivot = pivot.reindex(days_order)
 
+# create heatmap using matplotlib
 fig3, ax3 = plt.subplots(figsize=(14, 5))
 im = ax3.imshow(pivot, cmap='YlOrRd', aspect='auto')
 ax3.set_xticks(range(24))
