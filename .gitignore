@@ -1,0 +1,18 @@
+# Large data files - too large for GitHub (100MB limit)
+data/raw/crime_data.csv
+data/raw/crime.db
+data/raw/crime_data.db
+data/clean/crime_geo.csv
+
+# Tableau temp files
+tableu/~*.twbr
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+
+# OS
+.DS_Store
+Thumbs.db
