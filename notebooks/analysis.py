@@ -75,6 +75,7 @@ print("peak hour : ", df['hour'].value_counts().idxmax(), "with", df['hour'].val
 # === STEP 3.4 - CHI-SQUARE TEST: CRIME TYPE vs WEAPON USE ===
 from scipy.stats import chi2_contingency
 
+# print the top 5 weapon descriptions for vehicle theft crimes
 print(df[df['Crm Cd Desc'] == 'VEHICLE - STOLEN']['Weapon Desc'].value_counts(dropna=False).head(5))
 df['weapon_used'] = df['Weapon Desc'].notna() & (df['Weapon Desc'].str.strip() != '')
 
