@@ -13,6 +13,17 @@ print('shape',df.shape)
 # check date range
 print('date range', df['DATE OCC'].min(), 'to', df['DATE OCC'].max())
 
+# check for null values in every column
+null_counts = df.isnull().sum()
+null_counts = null_counts[null_counts > 0].sort_values(ascending=False)
+print("=== null values per column ===")
+for col, count in null_counts.items():
+    print(f'{col}: {count} nulls ({count/len(df):.1%})')
+
+# check for rows that are null in ALL columns (fully empty rows)
+empty_rows = df[df.isnull().all(axis=1)]
+print(f'fully empty rows: {len(empty_rows)}')
+
 # check for missing coordinates
 bad_coords = df[(df['LAT'] == 0) & (df['LON'] == 0)]
 # print information about missing coordinates

@@ -24,11 +24,6 @@ End-to-end BI project: SQL → Python → Tableau Prep → Streamlit → Tableau
 
 ---
 
-## Live Links
-- **Streamlit Dashboard:** *(add link after deploying to share.streamlit.io)*
-- **Tableau Public:** *(add link after publishing)*
-
----
 
 ## Project Structure
 ```

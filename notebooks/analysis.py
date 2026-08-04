@@ -2,8 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import sqlite3
 
-conn = sqlite3.connect('data/raw/crime.db')
-df = pd.read_sql("SELECT * FROM crime_data", conn)
+conn = sqlite3.connect('data/clean/crime_clean.db')
+df = pd.read_sql("SELECT * FROM crime_geo", conn)
 df['DATE OCC'] = pd.to_datetime(df['DATE OCC'])
 df['hour'] = df['TIME OCC'] // 100
 

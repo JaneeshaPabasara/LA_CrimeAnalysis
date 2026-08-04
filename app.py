@@ -12,8 +12,8 @@ st.set_page_config(page_title="LA Crime Analytics", layout="wide")
 # Data loading functions with caching
 @st.cache_data
 def load_data():
-    conn = sqlite3.connect('data/raw/crime.db')
-    df = pd.read_sql("SELECT * FROM crime_data", conn)
+    conn = sqlite3.connect('data/clean/crime_clean.db')
+    df = pd.read_sql("SELECT * FROM crime_geo", conn)
     conn.close()
     df['DATE OCC'] = pd.to_datetime(df['DATE OCC'])
     df['hour'] = df['TIME OCC'] // 100
@@ -115,3 +115,33 @@ fig4 = px.bar(area_counts, x='Area', y='Incidents',
                color='Incidents', color_continuous_scale='Blues')
 fig4.update_layout(margin=dict(t=10, b=10))
 st.plotly_chart(fig4, use_container_width=True)
+
+st.divider()
+
+# Row 4: Clearance rate by area + by crime type
+st.subheader("Clearance Rate Breakdown")
+col_left4, col_right4 = st.columns(2)
+
+with col_left4:
+    st.caption("By Area (worst to best)")
+    clearance_area = filtered.groupby('AREA NAME')['Status Desc'].apply(
+        lambda s: 100 * (s != 'Invest Cont').sum() / len(s)
+    ).reset_index(name='Clearance Rate').sort_values('Clearance Rate')
+    fig5 = px.bar(clearance_area, x='Clearance Rate', y='AREA NAME', orientation='h',
+                  color='Clearance Rate', color_continuous_scale='RdYlGn',
+                  labels={'AREA NAME': 'Area'})
+    fig5.update_layout(margin=dict(t=10, b=10), showlegend=False)
+    st.plotly_chart(fig5, use_container_width=True)
+
+with col_right4:
+    st.caption("By Crime Type — Top 10 (worst to best)")
+    top_crime_types = filtered['Crm Cd Desc'].value_counts().head(10).index
+    crime_subset = filtered[filtered['Crm Cd Desc'].isin(top_crime_types)]
+    clearance_crime = crime_subset.groupby('Crm Cd Desc')['Status Desc'].apply(
+        lambda s: 100 * (s != 'Invest Cont').sum() / len(s)
+    ).reset_index(name='Clearance Rate').sort_values('Clearance Rate')
+    fig6 = px.bar(clearance_crime, x='Clearance Rate', y='Crm Cd Desc', orientation='h',
+                  color='Clearance Rate', color_continuous_scale='RdYlGn',
+                  labels={'Crm Cd Desc': 'Crime Type'})
+    fig6.update_layout(margin=dict(t=10, b=10), showlegend=False)
+    st.plotly_chart(fig6, use_container_width=True)
